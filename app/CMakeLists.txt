@@ -4,6 +4,8 @@ endif()
 
 if(CMAKE_CROSSCOMPILING OR ENABLE_SYNAP_DEVICE_SIMULATOR)
     add_subdirectory(synap_cli_info)
+    # FIXME: pybind11 build failed
+    # add_subdirectory(synap_api_py)
 
     if(ENABLE_TFLITERUNTIME)
         add_subdirectory(synap_cli_tflitec)
