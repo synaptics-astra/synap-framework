@@ -66,10 +66,10 @@ else
     exit 1
 fi
 
-if [ "is${CONFIG_BERLIN_VS640_A0}" = "isy" ]; then
+if [ "is${CONFIG_BERLIN_PLATYPUS_A0}" = "isy" ]; then
     chip_c="platypus"
     chip_alias="vs640"
-elif [ "is${CONFIG_BERLIN_VS680_A0}" = "isy" ]; then
+elif [ "is${CONFIG_BERLIN_DOLPHIN_A0}" = "isy" ]; then
     chip_c="dolphin"
     chip_alias="vs680"
 else
