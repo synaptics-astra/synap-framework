@@ -7,6 +7,10 @@ add_library(synapnb SHARED)
 set_target_properties(synapnb PROPERTIES LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/synapnb.map)
 target_link_libraries(synapnb PRIVATE -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/synapnb.map -Wl,--gc-sections)
 
+if((${CMAKE_SYSTEM_NAME} MATCHES "Android") AND (${ANDROID_ABI} MATCHES "arm64-v8a"))
+    target_link_libraries(synapnb PRIVATE -Wl,-z,max-page-size=16384)
+endif()
+
 if(CMAKE_CROSSCOMPILING)
     # Some code may benefit from NEON instruction for ARM
     target_compile_definitions(synapnb PRIVATE SYNAP_NB_NEON=1)
